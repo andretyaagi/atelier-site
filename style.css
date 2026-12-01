@@ -26,6 +26,8 @@ header a.small { font-size:15px; }
 figure { margin:0; }
 figure img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:12px; box-shadow:0 2px 8px rgba(30,34,28,.07); }
 figcaption { margin-top:10px; font-size:13px; color:var(--soft); }
+.film video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#fffefb; border:1px solid var(--line); border-radius:12px; box-shadow:0 2px 8px rgba(30,34,28,.07); }
+.film video:focus-visible { outline:3px solid var(--green); outline-offset:3px; }
 section { padding:clamp(44px, 7vw, 92px) 0 0; }
 .say { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:8px 48px; margin-bottom:28px; align-items:start; }
 .say p { color:var(--soft); margin:6px 0 0; }
