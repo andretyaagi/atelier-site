@@ -41,3 +41,8 @@ footer p { margin:0 0 8px; }
 .prose { max-width:640px; padding-bottom:24px; }
 @media (max-width:760px) { .say { grid-template-columns:1fr; } body { font-size:16px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .button { transition:none; } }
+
+/* Badges share one quiet row: same height, wrapping on small screens. Add new ones inside .badges. */
+footer .badges { display:flex; flex-wrap:wrap; align-items:center; gap:16px 28px; margin-top:20px; }
+footer .badge { display:block; opacity:.9; }
+footer .badge img { display:block; height:72px; width:auto; }
