@@ -19,7 +19,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="images/icon.png">
 <link rel="apple-touch-icon" href="images/icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="wrap"><a href="./"><img class="logo" src="images/logo.png" alt="Atelier"></a><a class="small" href="#open">Installing</a></header>
@@ -32,7 +32,8 @@
         <a class="button" href="Atelier-0.1.0-beta.dmg" download>Download for Mac</a>
         <a href="#open">How to open it the first time</a>
       </div>
-      <ul class="facts"><li>Free beta · build 18</li><li>2.2 MB</li><li>macOS 14 or later</li><li>Apple Silicon and Intel</li></ul>
+      <p class="phone-note">Atelier is for Mac. Open this page on your Mac to download it.</p>
+      <ul class="facts"><li>Free beta · <a id="buildLink" href="whats-new.html" aria-haspopup="dialog" title="What’s new">build 18</a></li><li>2.2 MB</li><li>macOS 14 or later</li><li>Apple Silicon and Intel</li></ul>
     </div>
     <figure class="film">
       <video controls playsinline preload="none" poster="images/film.jpg" width="1920" height="1080" aria-label="Atelier film, 2 minutes 51 seconds, with narration. The still shows a day in Atelier: events on a timeline, tasks, a greeting and a note.">
@@ -117,5 +118,30 @@
   </div>
 </footer>
 
+<dialog id="changes" aria-labelledby="changesTitle">
+  <div class="dialog-in">
+    <div class="dialog-head"><img class="logo dialog-logo" src="images/logo.png" alt="Atelier"><button class="close" type="button" aria-label="Close">×</button></div>
+    <h2 id="changesTitle">What’s new</h2>
+    <div id="changesBody"></div>
+  </div>
+</dialog>
+<script>
+  // The build number opens the change list from whats-new.html in a pop-up; without script it simply goes to that page.
+  (function () {
+    var link = document.getElementById('buildLink'), box = document.getElementById('changes'), body = document.getElementById('changesBody');
+    if (!link || !box || typeof box.showModal !== 'function') return;
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      if (body.childElementCount) { box.showModal(); return; }
+      fetch(link.href).then(function (r) { if (!r.ok) throw r; return r.text(); }).then(function (html) {
+        var list = new DOMParser().parseFromString(html, 'text/html').querySelector('.changes');
+        if (!list) throw list;
+        body.appendChild(document.importNode(list, true)); box.showModal();
+      }).catch(function () { location.href = link.href; });
+    });
+    box.querySelector('.close').addEventListener('click', function () { box.close(); });
+    box.addEventListener('click', function (event) { if (event.target === box) box.close(); });
+  })();
+</script>
 </body>
 </html>

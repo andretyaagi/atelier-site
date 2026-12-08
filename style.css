@@ -46,3 +46,25 @@ footer p { margin:0 0 8px; }
 footer .badges { display:flex; flex-wrap:wrap; align-items:center; gap:16px 28px; margin-top:20px; }
 footer .badge { display:block; opacity:.9; }
 footer .badge img { display:block; height:72px; width:auto; }
+
+/* What's new: the list on whats-new.html, also shown in a pop-up from the build number. */
+.changes { list-style:none; margin:8px 0 0; padding:0; max-width:56ch; }
+.changes li { margin:0; padding:16px 0; border-top:1px solid var(--line); }
+.changes li:first-child { border-top:0; padding-top:4px; }
+.changes h3 { margin:0 0 4px; font-size:16px; font-weight:600; }
+.changes h3 span { margin-left:8px; font-weight:400; font-size:14px; color:var(--soft); }
+.changes p { margin:0; color:var(--soft); }
+dialog#changes { width:min(520px, 100% - 32px); max-height:min(80vh, 640px); padding:0; border:1px solid var(--edge); border-radius:14px; background:var(--canvas); color:var(--ink); box-shadow:0 24px 60px var(--lift), 0 2px 6px var(--lift-soft); }
+dialog#changes::backdrop { background:rgba(30,36,28,.32); }
+.dialog-in { padding:22px 26px 14px; }
+.dialog-head { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:14px; }
+.dialog-logo { width:104px; }
+#changes h2 { margin:0 0 6px; font-size:1.6rem; }
+.close { width:36px; height:36px; display:grid; place-items:center; padding:0; border:0; border-radius:50%; background:transparent; color:var(--soft); font-size:24px; line-height:1; cursor:pointer; }
+.close:hover { background:var(--wash); color:var(--ink); }
+.close:focus-visible { outline:3px solid var(--green); outline-offset:2px; }
+@media (max-width:760px) { .dialog-in { padding:18px 18px 10px; } }
+
+/* Shown only on touch devices (phones and tablets), never on a Mac. */
+.phone-note { display:none; margin:0 0 12px; font-size:15px; color:var(--ink); }
+@media (hover:none) and (pointer:coarse) { .phone-note { display:block; } }
